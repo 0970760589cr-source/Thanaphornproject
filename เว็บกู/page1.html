@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinTech Core | Neon Trading Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Prompt&display=swap" rel="stylesheet">
+
+<style>
+/* ===== ใช้ CSS เมนูเดิมทั้งหมด (เหมือน index) ===== */
+:root{
+  --bg:#05080f;
+  --blue:#00eaff;
+  --purple:#b56bff;
+  --green:#00ff9d;
+  --orange:#ff9f1c;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:radial-gradient(circle at top,#0b1a2e,var(--bg));
+  font-family:'Prompt',sans-serif;
+  color:#eaffff;
+  overflow-x:hidden;
+}
+
+/* ===== HEADER / NAV (เหมือนเดิม) ===== */
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(5,8,15,.82);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav-wrap{
+  max-width:1500px;
+  margin:auto;
+  padding:14px 26px 34px;
+  position:relative;
+}
+.logo{
+  font-family:'Orbitron';
+  font-size:1.4rem;
+  letter-spacing:3px;
+  color:var(--blue);
+  text-shadow:0 0 20px var(--blue);
+}
+nav{
+  display:flex;
+  gap:18px;
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+nav a{
+  font-family:'Orbitron';
+  font-size:.78rem;
+  letter-spacing:1px;
+  padding:8px 12px;
+  text-decoration:none;
+  color:#dff7ff;
+  position:relative;
+  white-space:nowrap;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,currentColor,transparent);
+  opacity:0;
+  transition:.3s;
+}
+nav a:hover::after{opacity:1}
+.active{
+  color:var(--blue);
+  text-shadow:0 0 14px var(--blue);
+}
+.fin{color:#00eaff}
+.ai{color:#b56bff}
+.data{color:#00ff9d}
+.trade{color:#ff9f1c}
+.other{color:#cfd2ff}
+
+.graph-holder{
+  position:absolute;
+  bottom:6px;
+  left:0;
+  width:100%;
+  height:38px;
+  pointer-events:none;
+}
+svg{width:100%;height:100%}
+#navGraph{
+  fill:none;
+  stroke:var(--blue);
+  stroke-width:3;
+  filter:drop-shadow(0 0 14px currentColor);
+  transition:.6s cubic-bezier(.4,0,.2,1);
+  stroke-dasharray:280;
+  animation:flow 5s linear infinite;
+}
+@keyframes flow{
+  to{stroke-dashoffset:-560}
+}
+
+.menu-btn{
+  display:none;
+  position:absolute;
+  right:26px;
+  top:16px;
+  font-size:1.6rem;
+  cursor:pointer;
+}
+@media(max-width:900px){
+  nav{display:none;flex-direction:column}
+  nav.show{display:flex}
+  .menu-btn{display:block}
+}
+
+/* ===== PAGE1 CONTENT (ใหม่ทั้งหมด) ===== */
+.section{
+  padding:90px 8%;
+}
+
+.section-title{
+  font-family:'Orbitron';
+  font-size:2.8rem;
+  color:var(--blue);
+  text-shadow:0 0 30px var(--blue);
+}
+
+.section-sub{
+  margin-top:16px;
+  max-width:760px;
+  font-size:1.15rem;
+  line-height:1.9;
+  opacity:.9;
+}
+
+/* ===== FEATURE GRID ===== */
+.features{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:32px;
+}
+
+.feature{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:22px;
+  padding:34px;
+  position:relative;
+  overflow:hidden;
+  transition:.4s;
+}
+.feature::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at top,currentColor,transparent 65%);
+  opacity:.12;
+}
+.feature:hover{
+  transform:translateY(-14px) scale(1.02);
+  box-shadow:0 0 50px rgba(255,255,255,.25);
+}
+
+.feature h3{
+  font-family:'Orbitron';
+  margin-bottom:14px;
+}
+.feature p{
+  font-size:1rem;
+  line-height:1.8;
+  opacity:.85;
+}
+
+/* ===== TIMELINE ===== */
+.timeline{
+  margin-top:100px;
+  border-left:2px solid rgba(255,255,255,.15);
+  padding-left:40px;
+}
+.step{
+  margin-bottom:50px;
+  position:relative;
+}
+.step::before{
+  content:"";
+  position:absolute;
+  left:-51px;
+  top:6px;
+  width:14px;
+  height:14px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 20px var(--green);
+}
+.step h4{
+  font-family:'Orbitron';
+  color:var(--green);
+}
+.step p{
+  margin-top:8px;
+  opacity:.85;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">NEON TRADING HUB</div>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="menu">
+      <a href="index.html" class="fin">HOME</a>
+      <a href="page1.html" class="fin active">FINTECH</a>
+      <a href="page2.html" class="ai">AI</a>
+      <a href="page3.html" class="data">DATA</a>
+      <a href="page4.html" class="trade">TRADING</a>
+      <a href="page5.html" class="ai">AI SIGNAL</a>
+      <a href="page6.html" class="data">BIG DATA</a>
+      <a href="page7.html" class="other">BLOCKCHAIN</a>
+      <a href="page8.html" class="other">RISK</a>
+      <a href="page9.html" class="other">INVESTOR</a>
+      <a href="page10.html" class="other">FUTURE</a>
+    </nav>
+
+    <div class="graph-holder">
+      <svg viewBox="0 0 600 40">
+        <path id="navGraph"
+          d="M0 20 L40 10 L80 24 L120 8 L160 22 L200 12 L240 26 L280 10 L320 20 L360 6 L400 22 L440 14 L480 24 L520 10 L600 18"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ===== CONTENT ===== -->
+<section class="section">
+  <h1 class="section-title">FinTech Core System</h1>
+  <p class="section-sub">
+    หัวใจของการเงินยุคดิจิทัล  
+    คือความสามารถในการ “อ่านเกมตลาดได้ก่อนคนอื่น”
+    FinTech ไม่ใช่แค่แอป แต่คือโครงสร้างเบื้องหลังการตัดสินใจทั้งหมด
+  </p>
+
+  <div class="features">
+    <div class="feature fin">
+      <h3>📊 Real-time Market Engine</h3>
+      <p>ประมวลผลราคาจริง ความเร็วระดับมิลลิวินาที รองรับตลาดทั่วโลก</p>
+    </div>
+
+    <div class="feature trade">
+      <h3>⚡ Smart Execution</h3>
+      <p>ลด Slippage เพิ่มความแม่นยำในการส่งคำสั่ง</p>
+    </div>
+
+    <div class="feature ai">
+      <h3>🤖 Algorithm Integration</h3>
+      <p>เชื่อมต่อ AI, Indicator และ Strategy อัตโนมัติ</p>
+    </div>
+
+    <div class="feature data">
+      <h3>🔐 Secure Infrastructure</h3>
+      <p>ความปลอดภัยระดับสถาบันการเงิน</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="step">
+      <h4>Phase 1: Data Collection</h4>
+      <p>รวบรวมข้อมูลราคา ข่าว และพฤติกรรมตลาด</p>
+    </div>
+    <div class="step">
+      <h4>Phase 2: Analysis</h4>
+      <p>ประมวลผลด้วย Model และ Indicator</p>
+    </div>
+    <div class="step">
+      <h4>Phase 3: Decision</h4>
+      <p>สร้างสัญญาณ BUY / SELL / WAIT</p>
+    </div>
+  </div>
+</section>
+
+<script>
+function toggleMenu(){
+  document.getElementById('menu').classList.toggle('show');
+}
+
+const links=document.querySelectorAll('#menu a');
+const graph=document.getElementById('navGraph');
+
+function moveGraph(el){
+  const r=el.getBoundingClientRect();
+  const n=document.getElementById('menu').getBoundingClientRect();
+  const x=r.left-n.left+r.width/2-120;
+  graph.style.transform=`translateX(${x}px)`;
+  graph.style.stroke=getComputedStyle(el).color;
+}
+
+links.forEach(l=>{
+  l.addEventListener('mouseenter',()=>moveGraph(l));
+  l.addEventListener('click',()=>{
+    links.forEach(a=>a.classList.remove('active'));
+    l.classList.add('active');
+    moveGraph(l);
+  });
+});
+moveGraph(document.querySelector('.active'));
+</script>
+
+</body>
+</html>

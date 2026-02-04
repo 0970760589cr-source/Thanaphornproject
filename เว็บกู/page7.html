@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blockchain Network | Neon Trading Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Prompt&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#00eaff;
+  --purple:#b56bff;
+  --green:#00ff9d;
+  --orange:#ff9f1c;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Prompt',sans-serif;
+  color:#eaffff;
+  background:
+    radial-gradient(circle at 25% 30%, rgba(181,107,255,.18), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(0,234,255,.18), transparent 45%),
+    linear-gradient(rgba(5,8,15,.9),rgba(5,8,15,.9)),
+    url("https://images.unsplash.com/photo-1639322537228-f710d846310a");
+  background-size:cover;
+  background-attachment:fixed;
+  min-height:100vh;
+}
+
+/* ===== MENU ===== */
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(5,8,15,.8);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.nav-wrap{
+  max-width:1500px;
+  margin:auto;
+  padding:14px 26px 34px;
+  position:relative;
+}
+.logo{
+  font-family:'Orbitron';
+  font-size:1.4rem;
+  letter-spacing:3px;
+  color:var(--blue);
+  text-shadow:0 0 20px var(--blue);
+}
+nav{
+  display:flex;
+  gap:18px;
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+nav a{
+  font-family:'Orbitron';
+  font-size:.78rem;
+  letter-spacing:1px;
+  padding:8px 12px;
+  text-decoration:none;
+  color:#dff7ff;
+  position:relative;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,currentColor,transparent);
+  opacity:0;
+  transition:.3s;
+}
+nav a:hover::after{opacity:1}
+
+.fin{color:#00eaff}
+.ai{color:#b56bff}
+.data{color:#00ff9d}
+.trade{color:#ff9f1c}
+.other{color:#cfd2ff}
+
+.active{
+  color:var(--purple);
+  text-shadow:0 0 18px var(--purple);
+}
+
+/* ===== GRAPH ===== */
+.graph-holder{
+  position:absolute;
+  bottom:6px;
+  left:0;
+  width:100%;
+  height:38px;
+  pointer-events:none;
+}
+svg{width:100%;height:100%}
+#navGraph{
+  fill:none;
+  stroke:var(--purple);
+  stroke-width:3;
+  stroke-dasharray:280;
+  filter:drop-shadow(0 0 14px currentColor);
+  animation:flow 5s linear infinite;
+  transition:.6s;
+}
+@keyframes flow{
+  to{stroke-dashoffset:-560}
+}
+
+/* ===== CONTENT ===== */
+.section{
+  padding:80px 7%;
+}
+.title{
+  font-family:'Orbitron';
+  font-size:2.3rem;
+  color:var(--purple);
+  text-shadow:0 0 30px var(--purple);
+}
+.subtitle{
+  max-width:760px;
+  margin-top:14px;
+  opacity:.85;
+  line-height:1.8;
+}
+
+.grid{
+  margin-top:60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:28px;
+}
+.card{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:24px;
+  padding:26px;
+  position:relative;
+  overflow:hidden;
+  transition:.4s;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at top,currentColor,transparent 65%);
+  opacity:.12;
+}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 60px rgba(181,107,255,.3);
+}
+.card h3{
+  font-family:'Orbitron';
+  margin-bottom:12px;
+}
+.card p{
+  font-size:.95rem;
+  line-height:1.7;
+  opacity:.85;
+}
+
+/* ===== CHAIN FLOW ===== */
+.chain{
+  margin-top:80px;
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.block{
+  flex:1;
+  min-width:200px;
+  background:rgba(0,0,0,.45);
+  border:1px solid rgba(181,107,255,.4);
+  border-radius:18px;
+  padding:20px;
+  text-align:center;
+  position:relative;
+}
+.block::after{
+  content:"⟶";
+  position:absolute;
+  right:-18px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--purple);
+  font-size:1.4rem;
+}
+.block:last-child::after{display:none}
+.block h4{
+  font-family:'Orbitron';
+  color:var(--purple);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">NEON TRADING HUB</div>
+
+    <nav id="menu">
+      <a href="index.html" class="fin">HOME</a>
+      <a href="page1.html" class="fin">FINTECH</a>
+      <a href="page2.html" class="ai">AI</a>
+      <a href="page3.html" class="data">DATA</a>
+      <a href="page4.html" class="trade">TRADING</a>
+      <a href="page5.html" class="ai">AI SIGNAL</a>
+      <a href="page6.html" class="data">BIG DATA</a>
+      <a href="page7.html" class="other active">BLOCKCHAIN</a>
+      <a href="page8.html" class="other">RISK</a>
+      <a href="page9.html" class="other">INVESTOR</a>
+      <a href="page10.html" class="other">FUTURE</a>
+    </nav>
+
+    <div class="graph-holder">
+      <svg viewBox="0 0 600 40">
+        <path id="navGraph"
+          d="M0 20 L40 10 L80 26 L120 8 L160 22 L200 12 L240 26 L280 10 L320 20 L360 6 L400 24 L440 10 L480 22 L520 8 L600 18"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="title">⛓ BLOCKCHAIN NETWORK</div>
+  <div class="subtitle">
+    เทคโนโลยีโครงสร้างพื้นฐานของโลกการเงินยุคใหม่  
+    โปร่งใส • ตรวจสอบได้ • ไม่ต้องพึ่งตัวกลาง
+  </div>
+
+  <div class="grid">
+    <div class="card ai">
+      <h3>🔐 Decentralized Ledger</h3>
+      <p>ข้อมูลถูกกระจายบนเครือข่าย  
+      ปลอดภัยและแก้ไขย้อนหลังไม่ได้</p>
+    </div>
+
+    <div class="card fin">
+      <h3>⚡ Smart Contract</h3>
+      <p>ระบบสัญญาอัตโนมัติ  
+      ลดต้นทุนและความผิดพลาดจากมนุษย์</p>
+    </div>
+
+    <div class="card data">
+      <h3>🌐 Cross-chain Data</h3>
+      <p>เชื่อมต่อหลาย Blockchain  
+      เพิ่มสภาพคล่องและความยืดหยุ่น</p>
+    </div>
+
+    <div class="card trade">
+      <h3>📊 On-chain Analytics</h3>
+      <p>ติดตามพฤติกรรมเงินทุน  
+      Wallet ใหญ่ • Whales • Flow</p>
+    </div>
+  </div>
+
+  <div class="chain">
+    <div class="block">
+      <h4>Transaction</h4>
+      <p>คำสั่งถูกส่งเข้าสู่เครือข่าย</p>
+    </div>
+    <div class="block">
+      <h4>Validation</h4>
+      <p>โหนดยืนยันความถูกต้อง</p>
+    </div>
+    <div class="block">
+      <h4>Block</h4>
+      <p>รวมข้อมูลเป็นบล็อก</p>
+    </div>
+    <div class="block">
+      <h4>Chain</h4>
+      <p>บันทึกถาวรบนเครือข่าย</p>
+    </div>
+  </div>
+</section>
+
+<script>
+const links=document.querySelectorAll('#menu a');
+const graph=document.getElementById('navGraph');
+
+function moveGraph(el){
+  const r=el.getBoundingClientRect();
+  const n=document.getElementById('menu').getBoundingClientRect();
+  graph.style.transform=`translateX(${r.left-n.left+r.width/2-120}px)`;
+  graph.style.stroke=getComputedStyle(el).color;
+}
+links.forEach(l=>{
+  l.addEventListener('mouseenter',()=>moveGraph(l));
+});
+moveGraph(document.querySelector('.active'));
+</script>
+
+</body>
+</html>

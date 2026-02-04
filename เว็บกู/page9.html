@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investor Intelligence | Neon Trading Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Prompt&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#00eaff;
+  --gold:#f5c77a;
+  --green:#00ff9d;
+  --red:#ff4d6d;
+  --orange:#ff9f1c;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Prompt',sans-serif;
+  color:#eaffff;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(245,199,122,.18), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(0,234,255,.15), transparent 45%),
+    linear-gradient(rgba(5,8,15,.88),rgba(5,8,15,.88)),
+    url("https://images.unsplash.com/photo-1604594849809-dfedbc827105");
+  background-size:cover;
+  background-attachment:fixed;
+}
+
+/* ===== MENU (เหมือนเดิมทุกหน้า) ===== */
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(5,8,15,.82);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.nav-wrap{
+  max-width:1500px;
+  margin:auto;
+  padding:14px 26px 34px;
+  position:relative;
+}
+.logo{
+  font-family:'Orbitron';
+  font-size:1.4rem;
+  letter-spacing:3px;
+  color:var(--blue);
+  text-shadow:0 0 20px var(--blue);
+}
+nav{
+  display:flex;
+  gap:18px;
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+nav a{
+  font-family:'Orbitron';
+  font-size:.78rem;
+  letter-spacing:1px;
+  padding:8px 12px;
+  text-decoration:none;
+  color:#dff7ff;
+  position:relative;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,currentColor,transparent);
+  opacity:0;
+  transition:.3s;
+}
+nav a:hover::after{opacity:1}
+
+.fin{color:#00eaff}
+.ai{color:#b56bff}
+.data{color:#00ff9d}
+.trade{color:#ff9f1c}
+.other{color:#cfd2ff}
+
+.active{
+  color:var(--gold);
+  text-shadow:0 0 18px var(--gold);
+}
+
+/* ===== GRAPH ===== */
+.graph-holder{
+  position:absolute;
+  bottom:6px;
+  left:0;
+  width:100%;
+  height:38px;
+  pointer-events:none;
+}
+svg{width:100%;height:100%}
+#navGraph{
+  fill:none;
+  stroke:var(--gold);
+  stroke-width:3;
+  stroke-dasharray:280;
+  filter:drop-shadow(0 0 14px currentColor);
+  animation:flow 5s linear infinite;
+  transition:.6s;
+}
+@keyframes flow{
+  to{stroke-dashoffset:-560}
+}
+
+/* ===== CONTENT ===== */
+.section{
+  padding:90px 7%;
+}
+
+.title{
+  font-family:'Orbitron';
+  font-size:2.4rem;
+  color:var(--gold);
+  text-shadow:0 0 30px var(--gold);
+}
+.subtitle{
+  margin-top:14px;
+  max-width:780px;
+  opacity:.9;
+  line-height:1.9;
+  font-size:1.05rem;
+}
+
+/* ===== เงินทุน ===== */
+.flow{
+  margin-top:60px;
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:28px;
+}
+
+.box{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:26px;
+  padding:26px;
+}
+.box h3{
+  font-family:'Orbitron';
+  color:var(--gold);
+  margin-bottom:12px;
+}
+.box p{
+  line-height:1.8;
+  opacity:.85;
+}
+
+.bar{
+  height:14px;
+  border-radius:10px;
+  background:rgba(255,255,255,.15);
+  overflow:hidden;
+  margin:14px 0;
+}
+.fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--gold),var(--blue));
+  animation:move 4s infinite alternate;
+}
+@keyframes move{
+  from{width:52%}
+  to{width:78%}
+}
+
+/* ===== ตัวเลขนักลงทุน ===== */
+.metrics{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:24px;
+}
+.metric{
+  background:rgba(0,0,0,.45);
+  border:1px solid rgba(245,199,122,.45);
+  border-radius:22px;
+  padding:24px;
+  text-align:center;
+}
+.metric h4{
+  font-family:'Orbitron';
+  color:var(--gold);
+}
+.metric span{
+  display:block;
+  margin-top:10px;
+  font-size:1.6rem;
+  color:var(--green);
+}
+.metric small{
+  display:block;
+  margin-top:8px;
+  opacity:.75;
+  font-size:.85rem;
+}
+
+/* ===== มุมมองตลาด ===== */
+.sentiment{
+  margin-top:80px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:26px;
+}
+.sent{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:24px;
+  padding:24px;
+}
+.sent h3{
+  font-family:'Orbitron';
+  margin-bottom:10px;
+}
+.bull{color:var(--green)}
+.neu{color:var(--orange)}
+.bear{color:var(--red)}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">NEON TRADING HUB</div>
+
+    <nav id="menu">
+      <a href="index.html" class="fin">HOME</a>
+      <a href="page1.html" class="fin">FINTECH</a>
+      <a href="page2.html" class="ai">AI</a>
+      <a href="page3.html" class="data">DATA</a>
+      <a href="page4.html" class="trade">TRADING</a>
+      <a href="page5.html" class="ai">AI SIGNAL</a>
+      <a href="page6.html" class="data">BIG DATA</a>
+      <a href="page7.html" class="other">BLOCKCHAIN</a>
+      <a href="page8.html" class="other">RISK</a>
+      <a href="page9.html" class="other active">INVESTOR</a>
+      <a href="page10.html" class="other">FUTURE</a>
+    </nav>
+
+    <div class="graph-holder">
+      <svg viewBox="0 0 600 40">
+        <path id="navGraph"
+          d="M0 22 L40 14 L80 26 L120 12 L160 24 L200 14 L240 28 L280 12 L320 22 L360 8 L400 24 L440 12 L480 26 L520 10 L600 20"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="title">🏛 นักลงทุน & เงินทุนสถาบัน</div>
+  <div class="subtitle">
+    ตลาดการเงินไม่ได้ขยับเพราะกราฟเพียงอย่างเดียว  
+    แต่ขับเคลื่อนด้วย “เงินทุนขนาดใหญ่” และ “ความเชื่อมั่นของนักลงทุน”  
+    หน้านี้แสดงภาพรวมมุมมองของนักลงทุนรายใหญ่และกองทุน
+  </div>
+
+  <div class="flow">
+    <div class="box">
+      <h3>💰 ทิศทางเงินทุนทั่วโลก</h3>
+      <p>
+        ขณะนี้เงินจากกองทุนและสถาบันกำลังไหลเข้าสินทรัพย์เสี่ยง  
+        เช่น หุ้นเทคโนโลยี, AI, และตลาดการเงินดิจิทัล
+      </p>
+      <div class="bar"><div class="fill"></div></div>
+      <p>กระแสเงิน: เชิงบวก (Risk-On)</p>
+    </div>
+
+    <div class="box">
+      <h3>🏦 มุมมองนักลงทุนสถาบัน</h3>
+      <p>
+        สถาบันส่วนใหญ่ถือฝั่ง Long  
+        เชื่อว่าตลาดยังมีโอกาสเติบโตต่อ
+      </p>
+      <div class="bar"><div class="fill"></div></div>
+      <p>สัดส่วน Long: ~68%</p>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric">
+      <h4>มูลค่าเงินลงทุน</h4>
+      <span>$12.8B</span>
+      <small>สินทรัพย์ภายใต้การบริหาร</small>
+    </div>
+    <div class="metric">
+      <h4>เงินไหลเข้า</h4>
+      <span>+4.2%</span>
+      <small>ต่อเดือน</small>
+    </div>
+    <div class="metric">
+      <h4>ระดับความเสี่ยง</h4>
+      <span>สูง</span>
+      <small>นักลงทุนกล้ารับความเสี่ยง</small>
+    </div>
+    <div class="metric">
+      <h4>การหมุนเงิน</h4>
+      <span>กำลังเกิด</span>
+      <small>ย้ายเงินข้ามกลุ่มอุตสาหกรรม</small>
+    </div>
+  </div>
+
+  <div class="sentiment">
+    <div class="sent">
+      <h3 class="bull">🐂 ตลาดเชิงบวก</h3>
+      <p>AI / เทคโนโลยี / นวัตกรรม</p>
+    </div>
+    <div class="sent">
+      <h3 class="neu">⚖ เป็นกลาง</h3>
+      <p>พลังงาน / สินค้าโภคภัณฑ์</p>
+    </div>
+    <div class="sent">
+      <h3 class="bear">🐻 ตลาดระวัง</h3>
+      <p>ตราสารหนี้เติบโตต่ำ</p>
+    </div>
+  </div>
+</section>
+
+<script>
+const links=document.querySelectorAll('#menu a');
+const graph=document.getElementById('navGraph');
+
+function moveGraph(el){
+  const r=el.getBoundingClientRect();
+  const n=document.getElementById('menu').getBoundingClientRect();
+  graph.style.transform=`translateX(${r.left-n.left+r.width/2-120}px)`;
+  graph.style.stroke=getComputedStyle(el).color;
+}
+links.forEach(l=>{
+  l.addEventListener('mouseenter',()=>moveGraph(l));
+});
+moveGraph(document.querySelector('.active'));
+</script>
+
+</body>
+</html>

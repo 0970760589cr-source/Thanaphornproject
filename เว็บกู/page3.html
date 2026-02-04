@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Control Room | Neon Trading Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Prompt&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#05080f;
+  --blue:#00eaff;
+  --purple:#b56bff;
+  --green:#00ff9d;
+  --red:#ff4d6d;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#05080f;
+  font-family:'Prompt',sans-serif;
+  color:#eaffff;
+  overflow-x:hidden;
+}
+
+/* ===== HEADER (เหมือนเดิม) ===== */
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(5,8,15,.82);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav-wrap{
+  max-width:1500px;
+  margin:auto;
+  padding:14px 26px 34px;
+  position:relative;
+}
+.logo{
+  font-family:'Orbitron';
+  font-size:1.4rem;
+  letter-spacing:3px;
+  color:var(--blue);
+  text-shadow:0 0 20px var(--blue);
+}
+nav{
+  display:flex;
+  gap:18px;
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+nav a{
+  font-family:'Orbitron';
+  font-size:.78rem;
+  letter-spacing:1px;
+  padding:8px 12px;
+  text-decoration:none;
+  color:#dff7ff;
+  position:relative;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,currentColor,transparent);
+  opacity:0;
+}
+nav a:hover::after{opacity:1}
+.active{color:var(--green);text-shadow:0 0 16px var(--green)}
+.fin{color:#00eaff}
+.ai{color:#b56bff}
+.data{color:#00ff9d}
+.trade{color:#ff9f1c}
+.other{color:#cfd2ff}
+
+.graph-holder{
+  position:absolute;
+  bottom:6px;
+  left:0;
+  width:100%;
+  height:38px;
+  pointer-events:none;
+}
+svg{width:100%;height:100%}
+#navGraph{
+  fill:none;
+  stroke:var(--green);
+  stroke-width:3;
+  filter:drop-shadow(0 0 14px currentColor);
+  stroke-dasharray:280;
+  animation:flow 5s linear infinite;
+}
+@keyframes flow{to{stroke-dashoffset:-560}}
+
+/* ===== HERO VISUAL ===== */
+.hero{
+  min-height:100vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  padding:0 8%;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.2),#05080f),
+    url('https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=1600&q=80') center/cover;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(rgba(0,255,157,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,157,.06) 1px,transparent 1px);
+  background-size:80px 80px;
+  pointer-events:none;
+}
+
+.hero-content{
+  position:relative;
+  max-width:720px;
+}
+
+.hero h1{
+  font-family:'Orbitron';
+  font-size:3.8rem;
+  color:var(--green);
+  text-shadow:0 0 40px var(--green);
+}
+
+.hero p{
+  margin-top:24px;
+  font-size:1.15rem;
+  line-height:1.9;
+  opacity:.9;
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard{
+  padding:100px 8%;
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:60px;
+}
+
+.dashboard img{
+  width:100%;
+  border-radius:24px;
+  box-shadow:0 0 80px rgba(0,255,157,.25);
+}
+
+.info{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.info h2{
+  font-family:'Orbitron';
+  font-size:2.4rem;
+  color:var(--blue);
+  text-shadow:0 0 30px var(--blue);
+}
+
+.info ul{
+  margin-top:28px;
+  line-height:2;
+}
+
+.info li::marker{color:var(--green)}
+
+/* ===== FINAL STRIP ===== */
+.strip{
+  margin:100px 8%;
+  padding:60px;
+  border-radius:30px;
+  background:linear-gradient(135deg,rgba(0,234,255,.18),rgba(0,0,0,.5));
+  border:1px solid rgba(0,234,255,.4);
+  box-shadow:0 0 80px rgba(0,234,255,.35);
+  text-align:center;
+}
+
+.strip h2{
+  font-family:'Orbitron';
+  font-size:2.8rem;
+  color:#fff;
+  text-shadow:0 0 30px var(--blue);
+}
+
+.strip p{
+  margin-top:18px;
+  opacity:.9;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">NEON TRADING HUB</div>
+
+    <nav id="menu">
+      <a href="index.html" class="fin">HOME</a>
+      <a href="page1.html" class="fin">FINTECH</a>
+      <a href="page2.html" class="ai">AI</a>
+      <a href="page3.html" class="data active">DATA</a>
+      <a href="page4.html" class="trade">TRADING</a>
+      <a href="page5.html" class="ai">AI SIGNAL</a>
+      <a href="page6.html" class="data">BIG DATA</a>
+      <a href="page7.html" class="other">BLOCKCHAIN</a>
+      <a href="page8.html" class="other">RISK</a>
+      <a href="page9.html" class="other">INVESTOR</a>
+      <a href="page10.html" class="other">FUTURE</a>
+    </nav>
+
+    <div class="graph-holder">
+      <svg viewBox="0 0 600 40">
+        <path id="navGraph"
+          d="M0 20 L40 10 L80 24 L120 8 L160 22 L200 12 L240 26 L280 10 L320 20 L360 6 L400 22 L440 14 L480 24 L520 10 L600 18"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>DATA CONTROL ROOM</h1>
+    <p>
+      ไม่ใช่แค่ดูกราฟ  
+      แต่คือการมองเห็น “พฤติกรรมตลาด”  
+      ผ่านข้อมูลจริงแบบมืออาชีพ
+    </p>
+  </div>
+</section>
+
+<section class="dashboard">
+  <img src="a_23.jpg">
+  <div class="info">
+    <h2>Market Visualization Engine</h2>
+    <ul>
+      <li>Real-time Price Structure</li>
+      <li>Liquidity Zone Detection</li>
+      <li>Volume Pressure Mapping</li>
+      <li>Trend Strength Overlay</li>
+    </ul>
+  </div>
+</section>
+
+<section class="strip">
+  <h2>DATA → INSIGHT → DECISION</h2>
+  <p>
+    ทุกการตัดสินใจ  
+    ต้องมีข้อมูลที่ “เห็นแล้วเชื่อ”
+  </p>
+</section>
+
+<script>
+const links=document.querySelectorAll('#menu a');
+const graph=document.getElementById('navGraph');
+function moveGraph(el){
+  const r=el.getBoundingClientRect();
+  const n=document.getElementById('menu').getBoundingClientRect();
+  graph.style.transform=`translateX(${r.left-n.left+r.width/2-120}px)`;
+  graph.style.stroke=getComputedStyle(el).color;
+}
+links.forEach(l=>l.addEventListener('mouseenter',()=>moveGraph(l)));
+moveGraph(document.querySelector('.active'));
+</script>
+
+</body>
+</html>

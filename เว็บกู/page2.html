@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Brain | Neon Trading Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Prompt&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#05080f;
+  --blue:#00eaff;
+  --purple:#b56bff;
+  --green:#00ff9d;
+  --red:#ff4d6d;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:radial-gradient(circle at top,#120b2e,var(--bg));
+  font-family:'Prompt',sans-serif;
+  color:#eaffff;
+  overflow-x:hidden;
+}
+
+/* ===== HEADER / NAV (เหมือน page1) ===== */
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(5,8,15,.82);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav-wrap{
+  max-width:1500px;
+  margin:auto;
+  padding:14px 26px 34px;
+  position:relative;
+}
+.logo{
+  font-family:'Orbitron';
+  font-size:1.4rem;
+  letter-spacing:3px;
+  color:var(--blue);
+  text-shadow:0 0 20px var(--blue);
+}
+nav{
+  display:flex;
+  gap:18px;
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+nav a{
+  font-family:'Orbitron';
+  font-size:.78rem;
+  letter-spacing:1px;
+  padding:8px 12px;
+  text-decoration:none;
+  color:#dff7ff;
+  position:relative;
+  white-space:nowrap;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,currentColor,transparent);
+  opacity:0;
+  transition:.3s;
+}
+nav a:hover::after{opacity:1}
+.active{
+  color:var(--purple);
+  text-shadow:0 0 16px var(--purple);
+}
+.fin{color:#00eaff}
+.ai{color:#b56bff}
+.data{color:#00ff9d}
+.trade{color:#ff9f1c}
+.other{color:#cfd2ff}
+
+.graph-holder{
+  position:absolute;
+  bottom:6px;
+  left:0;
+  width:100%;
+  height:38px;
+  pointer-events:none;
+}
+svg{width:100%;height:100%}
+#navGraph{
+  fill:none;
+  stroke:var(--purple);
+  stroke-width:3;
+  filter:drop-shadow(0 0 14px currentColor);
+  transition:.6s cubic-bezier(.4,0,.2,1);
+  stroke-dasharray:280;
+  animation:flow 5s linear infinite;
+}
+@keyframes flow{
+  to{stroke-dashoffset:-560}
+}
+
+.menu-btn{
+  display:none;
+  position:absolute;
+  right:26px;
+  top:16px;
+  font-size:1.6rem;
+  cursor:pointer;
+}
+@media(max-width:900px){
+  nav{display:none;flex-direction:column}
+  nav.show{display:flex}
+  .menu-btn{display:block}
+}
+
+/* ===== AI DASHBOARD ===== */
+.ai-hero{
+  padding:90px 8% 60px;
+}
+.ai-hero h1{
+  font-family:'Orbitron';
+  font-size:3rem;
+  color:var(--purple);
+  text-shadow:0 0 40px var(--purple);
+}
+.ai-hero p{
+  margin-top:16px;
+  max-width:760px;
+  line-height:1.9;
+  opacity:.9;
+}
+
+/* ===== STATUS GRID ===== */
+.status-grid{
+  padding:0 8%;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:26px;
+}
+
+.panel{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:20px;
+  padding:28px;
+  position:relative;
+  overflow:hidden;
+}
+.panel::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at top,currentColor,transparent 65%);
+  opacity:.12;
+}
+
+.panel h3{
+  font-family:'Orbitron';
+  margin-bottom:10px;
+}
+.value{
+  font-family:'Orbitron';
+  font-size:2.2rem;
+  margin:10px 0;
+}
+
+/* ===== SIGNAL ===== */
+.signal{
+  margin:80px 8%;
+  padding:50px;
+  border-radius:26px;
+  background:linear-gradient(135deg,rgba(181,107,255,.18),rgba(0,0,0,.4));
+  border:1px solid rgba(181,107,255,.4);
+  box-shadow:0 0 60px rgba(181,107,255,.35);
+  text-align:center;
+}
+.signal h2{
+  font-family:'Orbitron';
+  font-size:2.6rem;
+  color:var(--green);
+  text-shadow:0 0 30px var(--green);
+}
+.signal p{
+  margin-top:16px;
+  opacity:.9;
+}
+
+/* ===== REASON LIST ===== */
+.reasons{
+  max-width:720px;
+  margin:40px auto 0;
+  text-align:left;
+}
+.reasons li{
+  margin:14px 0;
+  padding-left:22px;
+  position:relative;
+}
+.reasons li::before{
+  content:"▶";
+  position:absolute;
+  left:0;
+  color:var(--purple);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">NEON TRADING HUB</div>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="menu">
+      <a href="index.html" class="fin">HOME</a>
+      <a href="page1.html" class="fin">FINTECH</a>
+      <a href="page2.html" class="ai active">AI</a>
+      <a href="page3.html" class="data">DATA</a>
+      <a href="page4.html" class="trade">TRADING</a>
+      <a href="page5.html" class="ai">AI SIGNAL</a>
+      <a href="page6.html" class="data">BIG DATA</a>
+      <a href="page7.html" class="other">BLOCKCHAIN</a>
+      <a href="page8.html" class="other">RISK</a>
+      <a href="page9.html" class="other">INVESTOR</a>
+      <a href="page10.html" class="other">FUTURE</a>
+    </nav>
+
+    <div class="graph-holder">
+      <svg viewBox="0 0 600 40">
+        <path id="navGraph"
+          d="M0 20 L40 10 L80 24 L120 8 L160 22 L200 12 L240 26 L280 10 L320 20 L360 6 L400 22 L440 14 L480 24 L520 10 L600 18"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ===== AI HERO ===== -->
+<section class="ai-hero">
+  <h1>AI Market Brain</h1>
+  <p>
+    ระบบวิเคราะห์ตลาดอัจฉริยะ  
+    ที่ประเมินแนวโน้มราคา ความเสี่ยง และพฤติกรรมตลาด  
+    ด้วยอัลกอริทึมที่เรียนรู้จากข้อมูลจริง
+  </p>
+</section>
+
+<!-- ===== STATUS ===== -->
+<section class="status-grid">
+  <div class="panel ai">
+    <h3>Market Bias</h3>
+    <div class="value">BULLISH</div>
+    <p>แนวโน้มตลาดระยะสั้น</p>
+  </div>
+
+  <div class="panel fin">
+    <h3>AI Confidence</h3>
+    <div class="value">87%</div>
+    <p>ความเชื่อมั่นของโมเดล</p>
+  </div>
+
+  <div class="panel trade">
+    <h3>Risk Level</h3>
+    <div class="value">LOW</div>
+    <p>ระดับความเสี่ยงปัจจุบัน</p>
+  </div>
+
+  <div class="panel data">
+    <h3>Data Processed</h3>
+    <div class="value">2.4M</div>
+    <p>ข้อมูลที่ใช้วิเคราะห์</p>
+  </div>
+</section>
+
+<!-- ===== SIGNAL ===== -->
+<section class="signal">
+  <h2>📈 BUY SIGNAL</h2>
+  <p>AI แนะนำให้ “เข้าซื้อ” ตามเงื่อนไขต่อไปนี้</p>
+
+  <ul class="reasons">
+    <li>RSI อยู่ในโซน Oversold</li>
+    <li>Breakout โครงสร้างแนวโน้ม</li>
+    <li>Volume เพิ่มขึ้นอย่างมีนัยสำคัญ</li>
+    <li>Sentiment ตลาดเป็นบวก</li>
+  </ul>
+</section>
+
+<script>
+function toggleMenu(){
+  document.getElementById('menu').classList.toggle('show');
+}
+
+const links=document.querySelectorAll('#menu a');
+const graph=document.getElementById('navGraph');
+
+function moveGraph(el){
+  const r=el.getBoundingClientRect();
+  const n=document.getElementById('menu').getBoundingClientRect();
+  const x=r.left-n.left+r.width/2-120;
+  graph.style.transform=`translateX(${x}px)`;
+  graph.style.stroke=getComputedStyle(el).color;
+}
+
+links.forEach(l=>{
+  l.addEventListener('mouseenter',()=>moveGraph(l));
+  l.addEventListener('click',()=>{
+    links.forEach(a=>a.classList.remove('active'));
+    l.classList.add('active');
+    moveGraph(l);
+  });
+});
+moveGraph(document.querySelector('.active'));
+</script>
+
+</body>
+</html>
